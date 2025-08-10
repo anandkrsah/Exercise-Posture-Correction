@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Evaluation App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import MediaPipe libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <!-- Import Three.js -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Fitness Posture Analyzer</h1>
+            <p>Real-time exercise evaluation using AI</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls">
+                <div class="exercise-selection">
+                    <h2>Choose an Exercise</h2>
+                    <button id="start-squats" class="btn">Start Squats</button>
+                    <button id="start-pushups" class="btn">Start Push-Ups</button>
+                    <button id="stop-exercise" class="btn btn-stop" disabled>Stop</button>
+                </div>
+                
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <span class="stat-label">Exercise:</span>
+                        <span id="current-exercise">None</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Count:</span>
+                        <span id="rep-counter">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Status:</span>
+                        <span id="exercise-status">Ready</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Feedback:</span>
+                        <span id="feedback-text">Choose an exercise to begin</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-container">
+                <video id="input-video" playsinline style="display: none;"></video>
+                <canvas id="output-canvas"></canvas>
+                <div id="loading-indicator">Loading...</div>
+                <div id="camera-error" class="error-message">
+                    Camera access error. Please ensure you've granted permission.
+                </div>
+                <div id="three-container"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Developed for Realfy Oasis Internship Application</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
